@@ -84,13 +84,7 @@ private val annotation_enders = ["then", "do", "else", "and", "or", "div", "as",
 private val continuations = ["+", "-", "*", "/", "%", "^", "==", "!=", "<", ">", "<=", ">=", "and",
     "or"]
 
-private contains(set: []const string, word: string) -> bool
-    for w in set
-        if w == word then return true
-
-    false
-
-is_reserved(word: string) -> bool = contains(reserved, word)
+is_reserved(word: string) -> bool = reserved.contains(word)
 
 // The tokens of `src`, or the first thing in it that is not a token.
 lex(src: Source) -> Result[Buf[Spanned[Tok]], Diagnostic] = lex_from(scan(src), true)
@@ -230,7 +224,7 @@ private ends_the_statement(s: *Scanner, lay: *Layout, out: *Buf[Spanned[Tok]]) -
 
     s.accept_newline()
 
-    if !suspended && !reduction && contains(continuations, last) then return false
+    if !suspended && !reduction && continuations.contains(last) then return false
     if suspended && !trigger then return false
     if trigger then lay.opens_block()
 
@@ -422,7 +416,7 @@ private ends_annotation(text: []const u8) -> bool
         while i < text.len && is_name_cont(text[i])
             i += 1
 
-        return contains(annotation_enders, from_utf8_unchecked(text[start..<i]))
+        return annotation_enders.contains(from_utf8_unchecked(text[start..<i]))
 
     if c == u8('.') then return i + 1 < text.len && text[i + 1] == u8('.')
     if c == u8('!') then return i + 1 < text.len && text[i + 1] == u8('=')
