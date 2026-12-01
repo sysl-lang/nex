@@ -169,15 +169,19 @@ emb_grant_read_only()
 
 // -- `..` and absolute paths ------------------------------------------------------------------------
 
-@test("every path with a .. component, leaving or not, and every absolute path, inside or out, is Denied to every operation")
+// `sysl.fs.Dir` collapses a `..` that stays inside the directory lexically and refuses one that
+// leaves it, so a `..` is no way out and needs no check of the runtime's own.
+@test("every path whose .. components lead out of the grant, and every absolute path, inside or out, is Denied to every operation")
 emb_grant_dot_dot_and_absolute()
     val root = made_root("nex-grant-dot-dot")
     var deep = ""
+    var up = ""
 
     for k in 0..<200
         deep += "sub/"
+        up += "../"
 
-    val paths = ["../secret", "../x", "sub/../../secret", "sub/..", "sub/../a.txt", "./../secret", deep + "../../secret"]
+    val paths = ["../secret", "../x", "sub/../../secret", "./../secret", deep + up + "../secret"]
     var body = ""
 
     for p in paths
@@ -200,6 +204,21 @@ emb_grant_dot_dot_and_absolute()
 
     assert_eq(out, expected + "status 0\n")
     assert_eq(inside, "inside")
+
+@test("a .. that stays inside the grant is collapsed and reaches what the collapsed path reaches, and one that ends on the root is the directory")
+emb_grant_dot_dot_inside()
+    val root = made_root("nex-grant-dot-dot-in")
+    val body = "  print(read_text(\"sub/../a.txt\")!)\n  print(read_text(\"sub/../sub/f.txt\")!)\n  write_text(\"sub/../w.txt\", \"w\")!\n  shown(\"write sub/../../w.txt\", write_text(\"sub/../../w.txt\", \"w\"))\n  shown(\"read sub/..\", read_text(\"sub/..\"))\n  shown(\"remove sub/..\", remove(\"sub/..\"))\n"
+    val out = ran_granted(root, body)
+    val written = read_text(s"$root/g/w.txt").unwrap()
+    val leaked = exists(s"$root/w.txt")
+
+    assert_outside_untouched(root)
+    remove_dir_all(root).unwrap()
+
+    assert_eq(out, "inside\nf\nwrite sub/../../w.txt: sub/../../w.txt: permission denied\nread sub/..: sub/..: is a directory\nremove sub/..: sub/..: the path names the directory itself\nstatus 0\n")
+    assert_eq(written, "w")
+    assert(!leaked, "a .. leaving the grant wrote outside it")
 
 // -- symbolic links ------------------------------------------------------------------------------------
 
@@ -326,7 +345,7 @@ emb_grant_odd_paths()
     expected += "exists : false\n"
 
     for op in OPERATIONS
-        val outcome = if op == "remove" then "permission denied" else "is a directory"
+        val outcome = if op == "remove" then "the path names the directory itself" else "is a directory"
 
         expected += s"$op .: .: $outcome\n"
 

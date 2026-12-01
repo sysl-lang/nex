@@ -122,8 +122,9 @@ file_set_outcome(code: int, path: string, line: long, column: long, message: str
 // Every function here that takes a path also takes `beneath`: `None` for the path as the system
 // reads it, or the directory a sandboxed script was granted, which the path is then opened beneath
 // through `sysl.fs.Dir`. The kernel confines that opening itself, one component at a time from the
-// directory's descriptor, so no `..`, no absolute path and no symbolic link anywhere along the path —
-// pointing out of the directory or back into it — is followed. Each such refusal is `Denied`.
+// directory's descriptor, so no `..` leading out of the directory (one that stays inside is collapsed
+// lexically), no absolute path and no symbolic link anywhere along the path — pointing out of the
+// directory or back into it — is followed. Each such refusal is `Denied`.
 //
 // Two refusals are this runtime's own, made from a reading of the entry before it is opened: a
 // symbolic link as the last component, which `exists` answers false to and `remove` will not delete,
