@@ -219,9 +219,9 @@ impl Emitter
                             slot
                         Str -> v
                         _ -> if x.fortran then self.fortran_temp(a.span, v, x.params[j])
-                        else base_of(x.params[j]) match
-                            Complex(b) -> self.c_complex(v, b, c_complex_ty(b, false))
-                            _ -> v)
+                            else base_of(x.params[j]) match
+                                Complex(b) -> self.c_complex(v, b, c_complex_ty(b, false))
+                                _ -> v)
 
         for j in 0..<x.params.len()
             x.partner[j] match
