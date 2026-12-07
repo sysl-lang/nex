@@ -23,7 +23,7 @@
 
 package {
   name    = "nex"
-  version = "0.0.3"
+  version = "0.0.4"
   sysl    = "0.14.6"
 }
 
