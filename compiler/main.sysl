@@ -29,11 +29,11 @@ private val usage ="usage: nex <tokens | parse | elaborate | emit | build | run 
 
 main(args: []string)
     if args.len == 2 && (args[1] == "--version" || args[1] == "version")
-        print(s"nex $NEX_VERSION")
+        println(s"nex $NEX_VERSION")
         return
 
     if args.len < 3
-        print(usage)
+        println(usage)
         exit(2)
 
     val command = args[1]
@@ -82,7 +82,7 @@ main(args: []string)
         k += 1
 
     if file == ""
-        print(usage)
+        println(usage)
         exit(2)
 
     val prelude = find_prelude(prelude_flag) match
@@ -110,7 +110,7 @@ main(args: []string)
             Err(m) -> fail(m)
 
         for line in r.lines
-            print(line)
+            println(line)
 
         exit(if r.failed > 0 then 1 else 0)
 
@@ -157,12 +157,12 @@ main(args: []string)
             Err(e) -> fail(s"nex: cannot run the program: $e")
 
     if command != "tokens" && command != "parse" && command != "elaborate"
-        print(s"nex: '${command}' is not a command\n$usage")
+        println(s"nex: '${command}' is not a command\n$usage")
         exit(2)
 
     if command == "elaborate"
         load(file, opts) match
-            Ok(l) -> print(show_tprogram(l.program))
+            Ok(l) -> println(show_tprogram(l.program))
             Err(m) -> fail(m)
         return
 
@@ -185,7 +185,7 @@ main(args: []string)
         Ok(p) -> p
         Err(d) -> fail(d.render(src))
 
-    print(show_program(p))
+    println(show_program(p))
 end main
 
 // `program.nex` compiles to `program`.

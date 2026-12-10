@@ -227,7 +227,7 @@ large_text()
     val back = read_text(s"$work/big.mlir").unwrap()
 
     remove_dir_all(work).unwrap()
-    print(s"built ${text.len} bytes in ${(built - start).us / 1000} ms, wrote in ${(written - built).us / 1000} ms")
+    println(s"built ${text.len} bytes in ${(built - start).us / 1000} ms, wrote in ${(written - built).us / 1000} ms")
     assert_eq(back.len, text.len)
     assert(text.len > 45000000)
     assert(text.ends_with("    %v999999 = arith.addf %a, %b : f64 // 1.5\n"))

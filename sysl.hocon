@@ -23,8 +23,8 @@
 
 package {
   name    = "nex"
-  version = "0.0.4"
-  sysl    = "0.14.6"
+  version = "0.0.5"
+  sysl    = "0.19.0"
 }
 
 workspace = ["compiler", "runtime", "examples/embed"]

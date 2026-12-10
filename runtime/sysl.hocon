@@ -11,8 +11,8 @@
 
 package {
   name    = "nex_runtime"
-  version = "0.0.4"
-  sysl    = "0.14.6"
+  version = "0.0.5"
+  sysl    = "0.19.0"
 }
 
 // **`os`** for standard output and error and for `abort`; **`heap`** because the formatter builds its

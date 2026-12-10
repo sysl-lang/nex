@@ -86,7 +86,7 @@ main(args: []string)
         given.push(int_value(3))
 
         script.call("build", given) match
-            Ok(v) -> if round + 1 == rounds then print(s"build(1.5 in, 3) = ${number(v)} mm^3")
+            Ok(v) -> if round + 1 == rounds then println(s"build(1.5 in, 3) = ${number(v)} mm^3")
             Err(e) ->
                 eprints(e.text() + "\n")
                 exit(1)
@@ -95,7 +95,7 @@ main(args: []string)
         given[1] = int_value(0)
 
         script.call("build", given) match
-            Ok(_) -> print("build(1.5 in, 0) did not trap")
-            Err(e) -> if round + 1 == rounds then print(s"build(1.5 in, 0): ${e.text()}")
+            Ok(_) -> println("build(1.5 in, 0) did not trap")
+            Err(e) -> if round + 1 == rounds then println(s"build(1.5 in, 0): ${e.text()}")
 
-    print(s"$rounds load${if rounds == 1 then "" else "s"}, ${k.solids.len()} solids made, ${k.live} alive")
+    println(s"$rounds load${if rounds == 1 then "" else "s"}, ${k.solids.len()} solids made, ${k.live} alive")

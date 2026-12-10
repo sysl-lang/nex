@@ -162,11 +162,11 @@ private put_complex(re: real, im: real)
 
 @export("nex_print_int")
 print_int(v: long)
-    print(v)
+    println(v)
 
 @export("nex_print_real")
 print_real(v: real)
-    print(format_real_nex(v))
+    println(format_real_nex(v))
 
 @export("nex_print_complex")
 print_complex(re: real, im: real)
