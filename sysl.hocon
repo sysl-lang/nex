@@ -42,7 +42,7 @@ dependencies {
   parsing { git = "github.com/sysl-lang/parsing", version = "0.14.2" }
   nex_runtime { workspace = true }
   blas    { git = "github.com/sysl-lang/blas", version = "0.1.2" }
-  lapack  { git = "github.com/sysl-lang/lapack", version = "0.1.1" }
+  lapack  { git = "github.com/sysl-lang/lapack", version = "0.1.3" }
 }
 
 // **`os`** for the loader, which reads a program's files and the source prelude; **`heap`** for every
